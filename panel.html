@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Panel · Oxone</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#041a21" />
+  <link rel="icon" href="img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&family=Rokkitt:wght@200..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css?v=1" />
+  <link rel="stylesheet" href="css/panel.css?v=1" />
+</head>
+<body>
+  <header class="tope">
+    <a href="index.html" aria-label="Oxone, ver la página"><span class="logo"></span></a>
+    <nav class="tabs" id="tabs" aria-label="Panel">
+      <a href="#agenda" data-ico="silla"><span>Agenda</span></a>
+      <a href="#clientes" data-ico="espejo"><span>Clientes</span></a>
+      <a href="#reporte" data-ico="peine"><span>Reporte</span></a>
+      <a href="#ajustes" data-ico="maquina"><span>Ajustes</span></a>
+    </nav>
+  </header>
+  <p class="aviso-demo">Datos referenciales. Este panel no pide clave y guarda todo solo en este navegador.</p>
+  <div id="nuevas" aria-live="polite"></div>
+  <main id="hoja"></main>
+  <dialog id="dialogo"></dialog>
+  <p class="tostada" id="tostada" role="status"></p>
+  <script src="js/iconos.js?v=1"></script>
+  <script src="js/logica.js?v=1"></script>
+  <script src="js/datos.js?v=1"></script>
+  <script src="js/panel.js?v=1"></script>
+</body>
+</html>

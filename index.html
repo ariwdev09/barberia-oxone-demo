@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Oxone · Barbería, Salón &amp; Spa en Marcavalle, La Oroya</title>
+  <meta name="description" content="Corte, color, uñas, masajes y faciales en Marcavalle, La Oroya. Mira las horas libres y reserva desde el celular." />
+  <meta name="theme-color" content="#041a21" />
+  <link rel="icon" href="img/favicon.svg?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&family=Rokkitt:wght@200..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css?v=1" />
+  <link rel="stylesheet" href="css/sitio.css?v=2" />
+</head>
+<body data-area="barberia" class="entrando">
+  <!-- Entrada: se prende el techo del local -->
+  <div class="entrada" id="entrada">
+    <canvas id="entradaTecho" aria-hidden="true"></canvas>
+    <p class="entrada__logo"><span class="logo" role="img" aria-label="Oxone"></span><span class="logo2" role="img" aria-label="Salón y Spá"></span></p>
+    <button type="button" id="saltar">Saltar</button>
+  </div>
+  <div class="cortina" id="cortina" hidden aria-hidden="true"><canvas></canvas><p><span class="logo"></span><b id="cortinaNombre"></b></p></div>
+
+  <header class="barra">
+    <a class="barra__logo" href="#inicio" aria-label="Oxone, ir al inicio"><span class="logo"></span></a>
+    <nav class="menu" id="menu" aria-label="Secciones">
+      <a href="#servicios" data-ico="tijera"><span>Servicios</span></a>
+      <a href="#estilos" data-ico="espejo"><span>Estilos</span></a>
+      <a href="#reservar" data-ico="silla" class="menu__fuerte"><span>Reservar</span></a>
+      <a href="#tarjeta" data-ico="panal"><span>Mi tarjeta</span></a>
+      <a href="#local" data-ico="pin"><span>El local</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= INICIO ================= -->
+    <section class="vista" id="inicio">
+      <div class="portada" id="portada">
+        <div class="portada__videos" aria-hidden="true">
+          <video data-area="barberia" data-v="43279" muted loop playsinline preload="none" poster="img/v43279.webp"></video>
+          <video data-area="salon" data-v="49556" muted loop playsinline preload="none" poster="img/v49556.webp"></video>
+          <video data-area="spa" data-v="24136" muted loop playsinline preload="none" poster="img/v24136.webp"></video>
+        </div>
+        <canvas class="portada__techo" id="techo" aria-hidden="true"></canvas>
+        <div class="portada__caja ancho">
+          <h1><span>Tu mejor versión</span> <span>comienza aquí.</span></h1>
+          <p class="portada__sub" id="portadaSub"></p>
+          <div class="luces" id="luces" role="group" aria-label="Elige un área">
+            <button type="button" data-area="barberia" data-ico="navaja" aria-pressed="true"><span>Barbería</span></button>
+            <button type="button" data-area="salon" data-ico="secador" aria-pressed="false"><span>Salón</span></button>
+            <button type="button" data-area="spa" data-ico="piedras" aria-pressed="false"><span>Spa</span></button>
+          </div>
+          <div class="libres"><p id="libresTitulo"></p><div id="libres" aria-live="polite"></div></div>
+        </div>
+      </div>
+
+      <div class="ancho bloque">
+        <div class="cab rv"><h2>Un mismo techo.<br /><em>Tres maneras de salir distinto.</em></h2><p>Ven por un corte, quédate por un masaje. Cada área tiene sus puestos, sus horas y su propia luz.</p></div>
+        <div class="areas" id="areas"></div>
+      </div>
+
+      <div class="franja franja--clara">
+        <div class="ancho bloque probador">
+          <div class="probador__foto rv" id="probador" style="--corte:50%">
+            <img class="antes" src="img/tono-negro.webp" alt="Cabello negro ondulado visto de espalda" />
+            <img class="despues" id="tonoFoto" src="img/tono-cobrizo.webp" alt="El mismo cabello con tinte cobrizo" />
+            <span class="probador__et et-a">Antes</span><span class="probador__et et-d" id="tonoNombre">Cobrizo</span>
+            <i class="probador__tubo" aria-hidden="true"><b></b></i>
+            <input type="range" id="tonoCorte" min="0" max="100" value="50" aria-label="Comparar antes y después" />
+          </div>
+          <div class="probador__texto rv">
+            <h2>Mira el color<br /><em>antes de decidirte.</em></h2>
+            <p>Arrastra la luz sobre la foto y cambia el tono. Es una simulación: el resultado real depende de tu color de base, y eso se conversa en el sillón antes de abrir el tinte.</p>
+            <div class="tonos" id="tonos" role="group" aria-label="Tonos"></div>
+            <p class="probador__nota" id="tonoNota"></p>
+            <button type="button" class="boton" id="tonoElegir">Reservar este tono</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jueves" id="jueves">
+        <video data-v="13084" muted loop playsinline preload="none" poster="img/v13084.webp" aria-hidden="true"></video>
+        <div class="ancho bloque">
+          <h2 class="rv">Los jueves son de<br /><em>uñas y pestañas.</em></h2>
+          <div class="jueves__fecha rv"><b id="juevesNum"></b><p id="juevesTexto"></p></div>
+          <div class="jueves__horas rv" id="juevesHoras"></div>
+        </div>
+      </div>
+
+      <div class="ancho bloque">
+        <div class="cab rv"><h2 id="diaTitulo">Así va el día</h2><p id="diaResumen"></p></div>
+        <div class="regla rv" id="regla"></div>
+        <p class="ref">Agenda referencial</p>
+        <ol class="pasos">
+          <li class="rv"><b>1</b><h3>Eliges con la hora a la vista</h3><p>Solo aparecen las horas en que hay un puesto libre para lo que quieres. Un tinte necesita dos horas; una barba, media.</p></li>
+          <li class="rv"><b>2</b><h3>Tu puesto queda separado</h3><p>Al confirmar, esa hora se apaga para los demás. La confirmación sale por WhatsApp y puedes guardarla en tu calendario.</p></li>
+          <li class="rv"><b>3</b><h3>Lo que te gustó queda anotado</h3><p>La guía de tu corte, la fórmula de tu tinte o la presión de tu masaje. La próxima vez dices “igual que la última vez”.</p></li>
+        </ol>
+      </div>
+
+      <div class="franja franja--sellos">
+        <div class="ancho bloque sellos-intro">
+          <div class="rv"><h2>Cada visita<br /><em>prende una luz.</em></h2><p id="textoMeta"></p></div>
+          <div class="panal rv" id="panalDemo" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section class="vista" id="servicios">
+      <div class="cabezal" id="cabezal">
+        <video id="cabezalVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <div class="ancho">
+          <h2 id="cabezalTitulo"></h2><p id="cabezalTexto"></p>
+          <div class="luces" id="pestanas" role="tablist" aria-label="Áreas"></div>
+        </div>
+      </div>
+      <div class="ancho bloque servicios">
+        <ul class="lista" id="listaServicios"></ul>
+        <aside class="servicios__lado">
+          <figure class="rv"><img id="ladoFoto" src="img/navaja.webp" alt="" /></figure>
+          <div class="rv"><h3>Para sumar</h3><ul class="extras" id="listaExtras"></ul></div>
+          <p class="ref">Precios referenciales</p>
+        </aside>
+      </div>
+      <div class="franja franja--clara"><div class="ancho bloque">
+        <div class="cab rv"><h2>Paquetes para un día especial</h2><p>Varias cosas seguidas, una sola reserva. El tiempo ya está calculado para que nadie espere a nadie.</p></div>
+        <div class="paquetes" id="paquetes"></div>
+        <p class="ref">Paquetes y precios referenciales</p>
+      </div></div>
+      <div class="ancho bloque">
+        <div class="cab rv"><h2>Cómo llegar preparado</h2><p>Dos minutos en casa que se notan en el resultado.</p></div>
+        <div class="previos" id="previos"></div>
+      </div>
+      <div class="tatuaje">
+        <div class="ancho bloque rv"><div><h2>Tatuaje y piercing,<br /><em>cuando hay artista invitado.</em></h2><p>Realismo, lettering, anime y línea fina. No va por la reserva en línea porque cada diseño se cotiza aparte: cuéntanos la idea, el tamaño y en qué parte del cuerpo.</p></div>
+        <a class="boton boton--luz" id="tatuajeWa" target="_blank" rel="noopener">Cotizar un diseño</a></div>
+      </div>
+    </section>
+
+    <!-- ================= ESTILOS ================= -->
+    <section class="vista" id="estilos">
+      <div class="ancho bloque primero">
+        <div class="cab rv"><h2>Ven con una idea.<br /><em>O llévate una de aquí.</em></h2><p>Toca una foto para verla en grande y reservar algo parecido.</p></div>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar estilos"></div>
+        <div class="galeria" id="galeria"></div>
+        <p class="ref">Fotos referenciales</p>
+      </div>
+      <div class="franja franja--clara"><div class="ancho bloque">
+        <div class="cab rv"><h2>¿Qué le va a tu cara?</h2><p>Recógete el pelo, mírate de frente y busca la forma que más se parece.</p></div>
+        <div class="rostros" id="rostros" role="tablist" aria-label="Forma del rostro"></div>
+        <div class="consejo" id="consejo" aria-live="polite"></div>
+      </div></div>
+      <div class="ancho bloque explorador">
+        <div class="rv">
+          <h2>¿Qué guía pido?</h2><p>Mueve el control y mira cuánto pelo deja la máquina a los lados.</p>
+          <input type="range" id="guia" min="0" max="4" step="1" value="1" aria-label="Número de guía" />
+          <div class="marcas" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+          <div class="lectura"><b id="guiaNum"></b><span id="guiaMm"></span></div>
+          <p id="guiaTexto"></p>
+        </div>
+        <figure class="rv"><img id="guiaFoto" src="img/degradado.webp" alt="" /></figure>
+      </div>
+      <div class="franja franja--clara"><div class="ancho bloque">
+        <div class="cab rv"><h2>Para que dure en casa</h2><p>A 3,750 metros el aire es seco y el sol pega fuerte. El pelo y la piel lo sienten.</p></div>
+        <div class="cuidados"><figure class="rv"><img src="img/productos.webp" alt="Productos de cuidado sobre un mostrador de salón" loading="lazy" /></figure><div id="cuidados"></div></div>
+      </div></div>
+    </section>
+
+    <!-- ================= RESERVAR ================= -->
+    <section class="vista" id="reservar">
+      <div class="ancho bloque primero" id="zonaReserva">
+        <div class="cab"><h2>Reserva tu hora</h2><p>Sin crear cuenta. Pagas en el local.</p></div>
+        <form class="igual" id="formIgual" novalidate>
+          <div><h3>¿Ya viniste antes?</h3><p>Escribe tu celular y dejamos listo lo mismo de la última vez.</p></div>
+          <label><span class="sr">Celular</span><input type="tel" id="iTel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="Tu celular" /></label>
+          <button class="boton boton--linea" type="submit">Igual que la última vez</button>
+          <p class="igual__resp" id="igualResp" role="status"></p>
+        </form>
+        <form class="reserva" id="formReserva" novalidate>
+          <div class="reserva__pasos">
+            <fieldset><legend>¿Qué te vas a hacer?</legend><div class="luces luces--chicas" id="opArea" role="group" aria-label="Área"></div><div class="opciones" id="opServicio"></div></fieldset>
+            <fieldset id="paso2"><legend>¿Le sumamos algo?</legend><div class="opciones opciones--chicas" id="opExtras"></div></fieldset>
+            <fieldset><legend>¿Qué día?</legend><p class="pista" id="pistaDia"></p><div class="dias" id="opDia"></div></fieldset>
+            <fieldset><legend>¿A qué hora?</legend><div id="opHora" aria-live="polite"></div></fieldset>
+            <fieldset id="pasoPuesto"><legend>¿Dónde prefieres?</legend><div class="chips" id="opSilla"></div></fieldset>
+            <fieldset id="pasoGuia"><legend>¿Qué guía a los lados?</legend><div class="chips" id="opGuia"></div></fieldset>
+            <fieldset><legend>¿Algo que debamos saber?</legend><label><span class="sr">Nota</span><input type="text" id="rNota" maxlength="60" placeholder="Un tono, una alergia, la foto que viste" /></label></fieldset>
+            <fieldset class="datos"><legend>Tus datos</legend>
+              <label>Nombre<input type="text" id="rNombre" autocomplete="name" maxlength="40" /></label>
+              <label>Celular<input type="tel" id="rTel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="9 dígitos" /></label>
+            </fieldset>
+          </div>
+          <aside class="boleta" id="boleta"><div id="boletaTexto"></div><p class="error" id="errorReserva" role="alert"></p><button class="boton" type="submit">Confirmar mi hora</button></aside>
+        </form>
+      </div>
+      <div class="ancho bloque primero" id="zonaListo" hidden></div>
+    </section>
+
+    <!-- ================= MI TARJETA ================= -->
+    <section class="vista" id="tarjeta">
+      <div class="ancho bloque primero">
+        <div class="cab"><h2>Tu tarjeta está<br /><em>en tu celular.</em></h2><p id="tarjetaMeta"></p></div>
+        <form class="buscar" id="formTarjeta" novalidate>
+          <label>Celular con el que reservas<input type="tel" id="tTel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="9 dígitos" /></label>
+          <button class="boton" type="submit">Ver mi tarjeta</button>
+        </form>
+        <p class="error" id="errorTarjeta" role="alert"></p>
+        <div id="zonaTarjeta"></div>
+      </div>
+      <div class="franja franja--clara"><div class="ancho bloque anota">
+        <figure class="rv"><img src="img/mechas.webp" alt="Aplicación de color con papel aluminio" loading="lazy" /></figure>
+        <div class="rv"><h2>“Igual que la última vez”</h2><p>Al terminar, quien te atendió anota lo que hizo. No dependes de que te toque la misma persona ni de acordarte tú.</p>
+          <dl><div><dt>En barbería</dt><dd>Guía de los lados, largo de arriba y forma de la nuca.</dd></div><div><dt>En salón</dt><dd>Tono, oxidante y dónde se aplicó.</dd></div><div><dt>En spa</dt><dd>Presión que te acomoda y zonas que hay que cuidar.</dd></div></dl></div>
+      </div></div>
+      <div class="ancho bloque"><div class="cab rv"><h2>Cómo funciona</h2></div>
+        <ol class="pasos"><li class="rv"><b>1</b><h3>Se crea sola</h3><p>Con tu primera reserva o cuando te atienden y das tu celular. No hay que descargar nada.</p></li><li class="rv"><b>2</b><h3>Suma en las tres áreas</h3><p>Un corte, una manicure o un masaje prenden la misma tarjeta.</p></li><li class="rv"><b>3</b><h3>Usas tu regalo</h3><p id="textoRegalo"></p></li></ol></div>
+    </section>
+
+    <!-- ================= EL LOCAL ================= -->
+    <section class="vista" id="local">
+      <div class="cabezal cabezal--local"><video data-v="43236" muted loop playsinline preload="none" poster="img/v43236.webp" aria-hidden="true"></video>
+        <div class="ancho"><h2>Ex Hueco de Marcavalle,<br /><em>La Oroya.</em></h2><p>Av. Pilar Nores de García 1378</p><p class="estado-hoy" id="estadoHoy"></p></div></div>
+      <div class="ancho bloque ubica">
+        <div class="rv"><h3>Horario</h3><table class="horario" id="horario"></table></div>
+        <div class="rv"><h3>Cómo llegar</h3><iframe class="mapa" title="Mapa de Oxone en Marcavalle, La Oroya" loading="lazy" data-src="https://www.google.com/maps?q=-11.5413742,-75.9273809&hl=es&z=17&output=embed"></iframe>
+          <p>Estamos sobre la avenida Pilar Nores de García, en Marcavalle.</p></div>
+      </div>
+      <div class="techo-real"><img src="img/techo-local.webp" alt="Techo del local de Oxone cubierto de luces en forma de hexágono" loading="lazy" /><div class="ancho"><h2 class="rv">Este es nuestro techo.</h2><p class="rv">Los tubos en hexágono dan luz pareja desde arriba, sin sombras en un solo lado. Sirve para igualar un degradado y para ver el color de un tinte tal como es.</p></div></div>
+      <div class="ancho bloque">
+        <div class="cab rv"><h2>Cómo es la visita</h2></div>
+        <ol class="pasos pasos--4"><li class="rv"><b>1</b><h3>Llegas</h3><p>Das tu nombre y pasas a tu puesto. Si vienes cinco minutos antes, mejor.</p></li><li class="rv"><b>2</b><h3>Conversas</h3><p>Muestras la foto, dices qué usas en casa y si tu piel es sensible.</p></li><li class="rv"><b>3</b><h3>Te atienden</h3><p>Un área a la vez. Si reservaste dos cosas, van una detrás de la otra.</p></li><li class="rv"><b>4</b><h3>Se anota</h3><p>Queda guardado lo que se hizo y se prende una luz en tu tarjeta.</p></li></ol>
+      </div>
+      <div class="franja franja--clara"><div class="ancho bloque dudas">
+        <div class="rv"><h2>Lo que suelen preguntar</h2>
+          <h3>Nuestras redes</h3>
+          <ul class="redes"><li><a href="https://www.tiktok.com/@oxone.laoroya" target="_blank" rel="noopener"><b>TikTok</b><span>@oxone.laoroya</span></a></li><li><a href="https://www.facebook.com/oxone.salonspa" target="_blank" rel="noopener"><b>Facebook</b><span>Salón y Spa Oxone</span></a></li></ul></div>
+        <div class="preguntas rv">
+          <details open><summary>¿Y si llego tarde?</summary><p>Avísanos apenas lo sepas. Si la siguiente hora está libre, te movemos.</p></details>
+          <details><summary>¿Puedo ir sin reservar?</summary><p>Sí. Si hay un puesto libre te atendemos. Reservar sirve para no esperar.</p></details>
+          <details><summary>¿Por qué uñas y pestañas solo los jueves?</summary><p>Es el día que se dedica a esas dos especialidades, para darles el tiempo que piden.</p></details>
+          <details><summary>¿Cuánto demora un tinte?</summary><p>Un color completo ocupa unas dos horas y los rayitos, tres. La reserva ya separa ese tiempo.</p></details>
+          <details><summary>¿Puedo reservar dos cosas el mismo día?</summary><p>Sí. Haz una reserva para cada una, o mira los paquetes, que ya vienen juntas. Puedes tener hasta dos citas pendientes.</p></details>
+          <details><summary>¿Puedo reservar para mi hijo?</summary><p>Sí. Elige Corte de niño y pon tu celular.</p></details>
+          <details><summary>Tengo la piel sensible, ¿qué hago?</summary><p>Escríbelo en la nota de la reserva y repítelo al llegar, sobre todo si es un tinte, una depilación o un facial.</p></details>
+          <details><summary>¿Cómo cancelo?</summary><p>Entra a Mi tarjeta con tu celular y toca “Cancelar esta cita”. Así otra persona puede usar tu hora.</p></details>
+          <details><summary>¿Qué hacen con mi celular?</summary><p>Se usa para tu cita, para tu tarjeta y para escribirte por WhatsApp. Si no quieres mensajes, dinos y no te escribimos.</p></details>
+          <p class="ref">Condiciones referenciales</p>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <div class="elegido" id="elegido" hidden><p id="elegidoTexto"></p><button type="button" class="elegido__quitar" id="elegidoQuitar">Quitar</button><button type="button" class="boton" id="elegidoIr">Elegir hora</button></div>
+  <dialog class="visor" id="visor"></dialog>
+  <footer class="pie"><div class="ancho"><span class="logo" role="img" aria-label="Oxone"></span><span>© <span id="anio"></span> Oxone · Barbería, Salón &amp; Spa · Marcavalle, La Oroya</span><a href="panel.html">Panel del dueño</a></div></footer>
+
+  <script src="js/iconos.js?v=1"></script>
+  <script src="js/logica.js?v=1"></script>
+  <script src="js/datos.js?v=1"></script>
+  <script src="js/techo.js?v=1"></script>
+  <script src="js/contenido.js?v=1"></script>
+  <script src="js/sitio.js?v=1"></script>
+</body>
+</html>

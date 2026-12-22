@@ -1,0 +1,36 @@
+/* Oxone: base común de la página y del panel.
+   Los colores salen de su logo (rojo sobre azul petróleo) y de su local (techo de tubos en hexágono con luz violeta). */
+:root {
+  --noche: #041a21; --petroleo: #08303b; --petroleo-2: #0d4250; --tinta: #06222b;
+  --hielo: #e4eff1; --papel: #f8fbfb; --led: #eaf7ff;
+  --rojo: #db1f3a; --rojo-osc: #b3142c; --rojo-luz: #ff6177;
+  --uv: #685cff; --rosa: #ff3e62; --ambar: #ffa854;
+  --gris: #4c666e; --gris-luz: #a9c2c9; --linea: #c4d6da; --linea-osc: #1c4b58;
+  --tit: "Rokkitt", Rockwell, "Roboto Slab", serif; --letra: "Hanken Grotesk", "Segoe UI", Arial, sans-serif;
+  --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --luz: var(--uv);
+}
+[data-area="barberia"] { --luz: var(--uv); --luz-t: #b9b3ff; } [data-area="salon"] { --luz: var(--rosa); --luz-t: #ff9bad; } [data-area="spa"] { --luz: var(--ambar); --luz-t: #ffcd9b; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 17px/1.6 var(--letra); overflow-x: hidden; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+img, video { display: block; max-width: 100%; } a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; } button:disabled { cursor: not-allowed; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--rojo-luz); outline-offset: 3px; }
+h1, h2 { font-family: var(--tit); font-weight: 300; line-height: .98; letter-spacing: -.015em; text-wrap: balance; } h2 { font-size: clamp(2.35rem, 5.6vw, 4.3rem); } h1 em, h2 em { font-style: normal; font-weight: 600; }
+h3 { font-weight: 700; font-size: 1.2rem; line-height: 1.25; }
+.ico { width: 1.5em; height: 1.5em; fill: currentColor; flex: none; display: block; }
+.logo { display: inline-block; width: 132px; aspect-ratio: 1400/297; background: var(--rojo-luz); -webkit-mask: url(../img/logo-oxone.webp) center/contain no-repeat; mask: url(../img/logo-oxone.webp) center/contain no-repeat; }
+.logo2 { display: inline-block; aspect-ratio: 716/121; background: var(--led); -webkit-mask: url(../img/logo-salon-spa.webp) center/contain no-repeat; mask: url(../img/logo-salon-spa.webp) center/contain no-repeat; }
+.boton { --mx: 50%; --my: 50%; position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 13px 28px; border: 0; border-radius: 10px; background: radial-gradient(circle 110px at var(--mx) var(--my), #ff5a72, transparent) var(--rojo); background-size: 100%; color: #fff; font-weight: 700; text-decoration: none; transition: box-shadow .3s, transform .15s, background-color .2s; }
+.boton:hover { box-shadow: 0 0 0 2px var(--led), 0 0 34px rgba(255, 62, 98, .6); } .boton:active { transform: scale(.97); }
+.boton--linea { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; } .boton--linea:hover { background: var(--rojo); color: #fff; box-shadow: 0 0 0 2px var(--rojo); }
+.boton--luz { background: var(--led); color: var(--tinta); } .boton--luz:hover { box-shadow: 0 0 40px rgba(234, 247, 255, .55); }
+input, select, textarea { width: 100%; min-height: 54px; padding: 11px 15px; border: 1.5px solid #7d989f; border-radius: 10px; background: #fff; color: var(--tinta); font-size: 1rem; }
+input:focus, select:focus, textarea:focus { border-color: var(--rojo); }
+label { display: grid; gap: 6px; font-weight: 600; font-size: .96rem; }
+.error { font-weight: 700; color: var(--rojo); } .error:empty { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
